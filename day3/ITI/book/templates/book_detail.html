@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Book Details</title>
+</head>
+<body>
+
+{% if book %}
+    <h1>Book Details</h1>
+
+    <p><strong>ID:</strong> {{ book.id }}</p>
+    <p><strong>Title:</strong> {{ book.title }}</p>
+    <p><strong>Author:</strong> {{ book.author }}</p>
+
+    <a href="{% url 'edit_book' book.id %}">Edit</a>
+{% else %}
+    <h2>Book Not Found</h2>
+{% endif %}
+
+<br><br>
+
+<a href="{% url 'book_list' %}">Back to List</a>
+
+</body>
+</html>
