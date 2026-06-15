@@ -5,25 +5,35 @@
 </head>
 <body>
 
-<h1>Books List</h1>
+<h1>Books</h1>
 
-<a href="{% url 'create_book' %}">Add New Book</a>
+<a href="{% url 'create_book' %}">
+    Add Book
+</a>
 
 <hr>
 
-<ul>
-    {% for book in books %}
-        <li>
-            {{ book.title }} - {{ book.author }}
+{% for book in books %}
+    <div>
+        <h3>{{ book.title }}</h3>
 
-            <a href="{% url 'book_detail' book.id %}">View</a>
-            <a href="{% url 'edit_book' book.id %}">Edit</a>
-            <a href="{% url 'delete_book' book.id %}">Delete</a>
-        </li>
-    {% empty %}
-        <li>No books found</li>
-    {% endfor %}
-</ul>
+        <a href="{% url 'book_detail' book.id %}">
+            View
+        </a>
+
+        <a href="{% url 'edit_book' book.id %}">
+            Edit
+        </a>
+
+        <a href="{% url 'delete_book' book.id %}">
+            Delete
+        </a>
+    </div>
+
+    <hr>
+{% empty %}
+    <p>No Books Found</p>
+{% endfor %}
 
 </body>
 </html>
